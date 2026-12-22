@@ -1,0 +1,12 @@
+{
+  "name": "Zaira Officina",
+  "short_name": "Zaira",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#111008",
+  "theme_color": "#111008",
+  "icons": [
+    { "src": "/img/icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icona-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

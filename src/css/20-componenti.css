@@ -1,0 +1,238 @@
+/* 20-componenti.css — bottoni, porte, elenchi, tabella, modulo */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    border: 1px solid var(--oro);
+    background: var(--oro);
+    color: var(--fondo);
+    font: 600 1.0625rem var(--corpo);
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn:hover {
+    background: var(--testo);
+    border-color: var(--testo);
+}
+.btn-linea {
+    border-color: var(--testo);
+    background: transparent;
+    color: var(--testo);
+}
+.btn-linea:hover {
+    color: var(--fondo);
+}
+.link-forte {
+    display: inline-block;
+    padding: 0.5rem 0;
+    font-weight: 600;
+    text-decoration: underline;
+}
+.contatto {
+    margin-top: 1rem;
+}
+.insegna-nome {
+    display: block;
+    margin: 0;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+}
+.caso dt,
+.recapiti dt,
+.riscatto dt {
+    color: var(--secondo);
+}
+dd {
+    margin: 0 0 1rem;
+}
+.porte-sez {
+    grid-template-columns: minmax(0, 1fr);
+}
+.porte {
+    display: grid;
+}
+.porta {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--linea);
+    text-decoration: none;
+}
+.porta-titolo {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+.porta-vai {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+.porta:hover .porta-vai {
+    text-decoration-thickness: 2px;
+}
+.listino-breve dt {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--linea);
+    font: 900 2rem var(--titoli);
+    text-transform: uppercase;
+}
+.passi {
+    padding: 0;
+    list-style: none;
+}
+.passi li {
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--linea);
+}
+.faq details {
+    border-bottom: 1px solid var(--linea);
+}
+.faq summary,
+.testo-legale summary {
+    padding: 1rem 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+.insegne {
+    padding: 0;
+    list-style: none;
+}
+.insegna a {
+    display: block;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--linea);
+    text-decoration: none;
+}
+.insegna a:hover .insegna-nome {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+.insegna-dati {
+    font-family: var(--macchina);
+    color: var(--secondo);
+}
+.insegne-grandi .insegna-nome {
+    font-size: clamp(3rem, 10vw, 8rem);
+}
+.vie {
+    padding: 0;
+    list-style: none;
+}
+.slot {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    margin-bottom: 1.25rem;
+    border: 1px dashed var(--linea);
+    color: var(--secondo);
+    font-family: var(--macchina);
+    text-align: center;
+}
+.slot-ritratto {
+    aspect-ratio: 4 / 5;
+    max-width: 22rem;
+}
+.schermate {
+    display: grid;
+    gap: 1rem;
+}
+.tabella {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+.tabella th,
+.tabella td {
+    padding: 1rem 1rem 1rem 0;
+    border-bottom: 1px solid var(--linea);
+    text-align: left;
+    vertical-align: top;
+}
+.tabella thead th {
+    font: 900 2rem var(--titoli);
+    text-transform: uppercase;
+}
+.tabella tbody th {
+    font-family: var(--macchina);
+    font-weight: 400;
+    color: var(--secondo);
+}
+@media (max-width: 47.99rem) {
+    .tabella,
+    .tabella tbody,
+    .tabella tr,
+    .tabella th,
+    .tabella td {
+        display: block;
+    }
+    .tabella thead {
+        display: none;
+    }
+    .tabella tbody th {
+        padding: 2rem 0 0;
+        border: 0;
+    }
+    .tabella td::before {
+        content: attr(data-col);
+        display: block;
+        font: 900 1.25rem var(--titoli);
+        text-transform: uppercase;
+    }
+}
+.modulo {
+    max-width: 30rem;
+}
+.campo label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+}
+.campo label span {
+    color: var(--secondo);
+    font-weight: 400;
+}
+.campo input,
+.campo textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid rgb(243 234 216 / 0.45);
+    background: transparent;
+    color: var(--testo);
+    font: 400 1.0625rem var(--corpo);
+}
+.campo input:user-invalid,
+.campo textarea:user-invalid {
+    border-color: var(--oro);
+    border-style: dashed;
+}
+.trappola {
+    position: absolute;
+    left: -999rem;
+}
+.esito:not(:empty) {
+    scroll-margin-bottom: 6rem;
+    margin-top: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--testo);
+    border-bottom: 1px solid var(--testo);
+}
+.testo-legale {
+    max-width: 44rem;
+    padding: 0 var(--margine) var(--respiro);
+}
+.testo-legale h2 {
+    margin: 2.5rem 0 1rem;
+    font-size: 2rem;
+}
+.testo-legale div > div {
+    margin-bottom: 0.25rem;
+}
+/* Studi: tono più calmo, niente oro e titoli più contenuti. */
+.studi {
+    --oro: #ddd3bc;
+}
+.studi h1 {
+    font-size: clamp(2.75rem, 7vw, 5rem);
+}

@@ -1,0 +1,139 @@
+/* 00-base.css — font, colori, tipografia */
+@font-face {
+    font-family: 'Barlow Condensed';
+    src: url('/font/barlow-condensed-900.woff2') format('woff2');
+    font-weight: 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Barlow';
+    src: url('/font/barlow-regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Barlow';
+    src: url('/font/barlow-500.woff2') format('woff2');
+    font-weight: 500 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Courier Prime';
+    src: url('/font/courier-prime-regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+:root {
+    --fondo: #111008;
+    --testo: #f3ead8;
+    --secondo: #b8ad97;
+    --oro: #e8a227;
+    --linea: rgb(243 234 216 / 0.2);
+    --titoli: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --corpo: 'Barlow', system-ui, sans-serif;
+    --macchina: 'Courier Prime', 'Courier New', monospace;
+    --margine: clamp(1.25rem, 5vw, 4.5rem);
+    --respiro: clamp(3.5rem, 9vw, 8rem);
+}
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    border-radius: 0;
+}
+html {
+    background: var(--fondo);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+}
+body {
+    margin: 0;
+    font-family: var(--corpo);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--testo);
+}
+h1,
+h2,
+h3,
+.marchio,
+.insegna-nome,
+.porta-titolo {
+    font-family: var(--titoli);
+    font-weight: 900;
+    line-height: 0.94;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+h1 {
+    margin: 0;
+    font-size: clamp(3rem, 11vw, 7.5rem);
+}
+h2 {
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+}
+h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+}
+p,
+ul,
+ol,
+dl {
+    margin: 0 0 1.25rem;
+}
+a {
+    color: inherit;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+}
+a:hover {
+    text-decoration-thickness: 2px;
+}
+:focus-visible {
+    outline: 2px solid var(--oro);
+    outline-offset: 3px;
+}
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+.salta {
+    position: absolute;
+    left: -999rem;
+}
+.salta:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 30;
+    padding: 0.75rem 1rem;
+    background: var(--testo);
+    color: var(--fondo);
+}
+.etichetta,
+.prezzo,
+.nota,
+.disponibile,
+.briciole,
+dt {
+    font-family: var(--macchina);
+}
+.etichetta,
+.nota {
+    color: var(--secondo);
+}
+.prezzo {
+    display: block;
+    font-size: 1.125rem;
+}
+.da {
+    padding: 0 0.25em;
+    border: 1px dashed var(--secondo);
+    background: transparent;
+    color: var(--secondo);
+    font-family: var(--macchina);
+    font-size: 0.875rem;
+}

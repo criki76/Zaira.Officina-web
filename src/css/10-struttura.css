@@ -1,0 +1,172 @@
+/* 10-struttura.css — header, sezioni, footer */
+.barra-alta {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 2rem;
+    padding: 0.75rem var(--margine);
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.barra-alta.piena {
+    background: var(--fondo);
+    border-bottom-color: var(--linea);
+}
+.barra-alta .marchio {
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+.disponibile {
+    order: 3;
+    width: 100%;
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--secondo);
+}
+.menu-largo {
+    display: none;
+}
+.menu-apri,
+.menu-stretto button {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid var(--linea);
+    background: transparent;
+    color: var(--testo);
+    font: 500 1rem var(--corpo);
+    cursor: pointer;
+}
+.menu-stretto {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 1rem var(--margine);
+    border: 0;
+    background: var(--fondo);
+    color: var(--testo);
+}
+.menu-stretto ul {
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.menu-stretto a {
+    display: block;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--linea);
+    font: 900 2.25rem var(--titoli);
+    text-transform: uppercase;
+    text-decoration: none;
+}
+.hero {
+    padding: clamp(2rem, 6vh, 6rem) var(--margine) var(--respiro);
+}
+.claim {
+    font-size: clamp(3.5rem, min(16vw, 19svh), 12rem);
+}
+.riga {
+    display: block;
+    overflow: hidden;
+    padding-top: 0.06em;
+}
+.riga > span {
+    display: block;
+}
+.sotto {
+    max-width: 34ch;
+    margin: 1.5rem 0;
+    font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+    color: var(--secondo);
+}
+.azioni {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+}
+.testata {
+    padding: 2rem var(--margine) var(--respiro);
+}
+.briciole ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: var(--secondo);
+}
+.briciole li + li::before {
+    content: '/';
+    margin-right: 0.5rem;
+}
+.sez {
+    display: grid;
+    gap: 1.75rem;
+    padding: var(--respiro) var(--margine);
+    border-top: 1px solid var(--linea);
+}
+.corpo {
+    min-width: 0;
+    max-width: 40rem;
+}
+.corpo > :last-child {
+    margin-bottom: 0;
+}
+.piede {
+    padding: var(--respiro) var(--margine) 2rem;
+    border-top: 1px solid var(--linea);
+    color: var(--secondo);
+}
+.piede .marchio {
+    color: var(--testo);
+    font-size: 2rem;
+}
+.piede ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+.piede li a {
+    display: inline-block;
+    padding: 0.5rem 0;
+}
+@media (min-width: 64rem) {
+    .menu-largo {
+        display: block;
+    }
+    .menu-largo ul {
+        display: flex;
+        gap: 1.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .menu-largo a {
+        text-decoration: none;
+    }
+    .menu-largo a:hover,
+    .menu-largo a[aria-current] {
+        text-decoration: underline;
+    }
+    .menu-apri {
+        display: none;
+    }
+    .sez {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        column-gap: 3rem;
+    }
+    .sez-larga {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

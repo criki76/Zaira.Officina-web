@@ -1,0 +1,55 @@
+/* 30-movimento.css — barra WhatsApp mobile e line-reveal del claim */
+.barra-wa {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 9;
+    display: flex;
+    justify-content: center;
+    padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+    background: var(--oro);
+    color: var(--fondo);
+    font-weight: 600;
+    text-decoration: none;
+    visibility: hidden;
+}
+.barra-wa.visibile {
+    visibility: visible;
+}
+@media (max-width: 63.99rem) {
+    body {
+        padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+    }
+}
+@media (min-width: 64rem) {
+    .barra-wa {
+        display: none;
+    }
+}
+@keyframes sali {
+    from {
+        transform: translateY(105%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+.riga > span {
+    animation: sali 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.riga:nth-child(2) > span {
+    animation-delay: 0.09s;
+}
+.riga:nth-child(3) > span {
+    animation-delay: 0.18s;
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
