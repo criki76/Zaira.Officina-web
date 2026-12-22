@@ -1,0 +1,157 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/sito-attivo.html",
+      "destination": "/listino",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/sito-attivo",
+      "destination": "/listino",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/analisi-economica.html",
+      "destination": "/listino",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/analisi-economica",
+      "destination": "/listino",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/portfolio.html",
+      "destination": "/lavori",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/portfolio",
+      "destination": "/lavori",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/privacy.html",
+      "destination": "/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/privacy",
+      "destination": "/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/sito-attivo-termini.html",
+      "destination": "/termini-sito-attivo",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/sito-attivo-termini",
+      "destination": "/termini-sito-attivo",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/fornitura-termini.html",
+      "destination": "/condizioni-fornitura",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/fornitura-termini",
+      "destination": "/condizioni-fornitura",
+      "statusCode": 301
+    },
+    {
+      "source": "/servizi/siti-web-forli.html",
+      "destination": "/attivita",
+      "statusCode": 301
+    },
+    {
+      "source": "/servizi/siti-web-forli",
+      "destination": "/attivita",
+      "statusCode": 301
+    },
+    {
+      "source": "/servizi/rifacimento-sito-web.html",
+      "destination": "/attivita",
+      "statusCode": 301
+    },
+    {
+      "source": "/servizi/rifacimento-sito-web",
+      "destination": "/attivita",
+      "statusCode": 301
+    },
+    {
+      "source": "/servizi/google-business-profile.html",
+      "destination": "/check-google",
+      "statusCode": 301
+    },
+    {
+      "source": "/servizi/google-business-profile",
+      "destination": "/check-google",
+      "statusCode": 301
+    },
+    {
+      "source": "/servizi/progetti-su-misura.html",
+      "destination": "/studi",
+      "statusCode": 301
+    },
+    {
+      "source": "/servizi/progetti-su-misura",
+      "destination": "/studi",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/font/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
