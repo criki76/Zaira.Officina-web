@@ -1,0 +1,15 @@
+# File del repository che NON devono finire sul sito pubblico.
+# Attenzione: li toglie solo dal deploy, non da GitHub.
+
+# Pagina di lavoro privata
+/pages/officina-privata.html
+
+# Note interne e documentazione (tutti i Markdown, anche quelli futuri)
+*.md
+
+# Configurazione degli strumenti di sviluppo
+/.claude
+
+# Script di build e copie di backup
+*.sh
+*.bak
